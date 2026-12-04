@@ -11,8 +11,6 @@ window.__ROST = {
  ". Båda sidor är": "f86565cea3",
  ". Nu väger det lika!": "7ab5f76e38",
  "skriv av\n           talet på andra sidan": "ad1f4f7da7",
- "var(--stjärna)": "61b7a9ce01",
- "var(--accent-mörk)": "c03748ccf1",
  "Våg med": "04afa6fdd2",
  "på vänster sida och": "5fdd5abdba",
  "på höger sida": "8bb589f568",

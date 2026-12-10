@@ -450,10 +450,14 @@
       sag("Rätt! " + p.text);
       kottenByt("firar");
       document.getElementById("svarrad").classList.add("last");
+      /* vidare först när rösten har läst klart, och bara om barnet är kvar på samma uppgift */
       setTimeout(function () {
-        document.getElementById("svarrad").classList.remove("last");
-        kottenByt("glad");
-        if (S.item >= RUNDA) rundaKlar(); else nyUppgift();
+        window.__rostNar(function () {
+          if (S.p !== p || S.skärm !== "spel") return;
+          document.getElementById("svarrad").classList.remove("last");
+          kottenByt("glad");
+          if (S.item >= RUNDA) rundaKlar(); else nyUppgift();
+        });
       }, 2400);
     } else {
       S.felförsök++;
@@ -474,11 +478,12 @@
           S.placerat = p.svar; S.målvinkel = 0;
           ritaScen(); ritaSvar(); ritaPrickar();
           snurra();
-          if (S.item >= RUNDA) {
-            setTimeout(function () { kottenByt("glad"); rundaKlar(); }, 1800);
-          } else {
-            setTimeout(function () { kottenByt("glad"); nyUppgift(); }, 2200);
-          }
+          var gaVidare = function () {
+            if (S.p !== p || S.skärm !== "spel") return;
+            kottenByt("glad");
+            if (S.item >= RUNDA) rundaKlar(); else nyUppgift();
+          };
+          setTimeout(function () { window.__rostNar(gaVidare); }, S.item >= RUNDA ? 1800 : 2200);
         }, 1800);
       } else {
         /* nötterna plockas tillbaka och barnet får en ny chans på samma uppgift */
